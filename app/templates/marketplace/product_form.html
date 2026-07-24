@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from '_form_helpers.html' import field %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ title }}</h1>
+  <form method="post" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    {{ field(form.name) }}
+    {{ field(form.description) }}
+    {{ field(form.price_won) }}
+    {{ field(form.image) }}
+    <p class="muted">이미지는 검증 후 JPEG로 재인코딩되며 메타데이터가 제거됩니다.</p>
+    {{ form.submit(class_='button') }}
+  </form>
+</section>
+{% endblock %}

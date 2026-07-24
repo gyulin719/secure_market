@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from '_form_helpers.html' import field %}
+{% block title %}송금{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>사용자에게 송금</h1>
+  <p>현재 잔액: <strong>{{ current_user.balance_won|won }}</strong></p>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {{ field(form.recipient_username) }}
+    {{ field(form.amount_won) }}
+    {{ field(form.memo) }}
+    {{ form.submit(class_='button') }}
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}지갑{% endblock %}
+{% block content %}
+<section class="wallet-summary panel">
+  <h1>내 지갑</h1>
+  <p class="balance">{{ current_user.balance_won|won }}</p>
+  <a class="button" href="{{ url_for('wallet.transfer') }}">송금하기</a>
+</section>
+<h2>최근 송금 내역</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>구분</th><th>상대방</th><th>금액</th><th>메모</th><th>시각</th></tr></thead>
+  <tbody>
+  {% for transfer in transfers %}
+    {% set outgoing = transfer.sender_id == current_user.id %}
+    <tr><td>{{ '보냄' if outgoing else '받음' }}</td><td>{{ transfer.recipient.username if outgoing else transfer.sender.username }}</td><td>{{ transfer.amount_won|won }}</td><td>{{ transfer.memo }}</td><td>{{ transfer.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>
+  {% else %}<tr><td colspan="5">송금 내역이 없습니다.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}내 상품{% endblock %}
+{% block content %}
+<h1>내가 등록한 상품</h1>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>상품명</th><th>가격</th><th>상태</th><th>관리</th></tr></thead>
+  <tbody>
+  {% for product in products %}
+    <tr>
+      <td><a href="{{ url_for('marketplace.product_detail', product_id=product.id) }}">{{ product.name }}</a></td>
+      <td>{{ product.price_won|won }}</td>
+      <td>{{ product.status }}</td>
+      <td class="actions">
+        {% if product.status != 'deleted' %}<a href="{{ url_for('marketplace.edit_product', product_id=product.id) }}">수정</a>{% endif %}
+        {% if product.status == 'active' %}
+          <form method="post" action="{{ url_for('marketplace.mark_sold', product_id=product.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">판매 완료</button>
+          </form>
+        {% endif %}
+        {% if product.status != 'deleted' %}
+          <form method="post" action="{{ url_for('marketplace.delete_product', product_id=product.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger-text" type="submit">삭제</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}<tr><td colspan="4">등록한 상품이 없습니다.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

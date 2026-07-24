@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from '_form_helpers.html' import field %}
+{% block title %}마이페이지{% endblock %}
+{% block content %}
+<h1>마이페이지</h1>
+<div class="two-column">
+  <section class="panel">
+    <h2>내 정보</h2>
+    <p><strong>아이디:</strong> {{ current_user.username }}</p>
+    <p><strong>이메일:</strong> {{ current_user.email }}</p>
+    <p><strong>상태:</strong> {{ current_user.status }}</p>
+    <form method="post">
+      {{ profile_form.hidden_tag() }}
+      {{ field(profile_form.bio) }}
+      {{ profile_form.profile_submit(class_='button') }}
+    </form>
+  </section>
+  <section class="panel">
+    <h2>비밀번호 변경</h2>
+    <form method="post">
+      {{ password_form.hidden_tag() }}
+      {{ field(password_form.current_password) }}
+      {{ field(password_form.new_password) }}
+      {{ field(password_form.new_password_confirm) }}
+      {{ password_form.password_submit(class_='button danger-outline') }}
+    </form>
+  </section>
+</div>
+{% endblock %}

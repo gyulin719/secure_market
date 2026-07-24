@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from '_form_helpers.html' import field %}
+{% block title %}{{ other.username }}님과 채팅{% endblock %}
+{% block content %}
+<h1>{{ other.username }}님과 1:1 채팅</h1>
+<div class="chat-box">
+  {% for message in messages %}
+    <div class="message {% if message.sender_id == current_user.id %}mine{% endif %}"><strong>{{ message.sender.username }}</strong><span>{{ '[삭제된 메시지]' if message.is_deleted else message.body }}</span><small>{{ message.created_at.strftime('%Y-%m-%d %H:%M') }}</small></div>
+  {% else %}<p>첫 메시지를 보내보세요.</p>{% endfor %}
+</div>
+<form class="panel" method="post">
+  {{ form.hidden_tag() }}{{ field(form.body) }}{{ form.submit(class_='button') }}
+</form>
+{% endblock %}

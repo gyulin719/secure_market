@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<article class="product-detail panel">
+  <div>
+    {% if product.image_filename %}
+      <img class="detail-image" src="{{ url_for('marketplace.uploaded_image', filename=product.image_filename) }}" alt="{{ product.name }}">
+    {% else %}
+      <div class="image-placeholder detail-image">이미지 없음</div>
+    {% endif %}
+  </div>
+  <div>
+    <p class="status-badge">{{ product.status }}</p>
+    <h1>{{ product.name }}</h1>
+    <p class="price large">{{ product.price_won|won }}</p>
+    <p class="prewrap">{{ product.description }}</p>
+    <p>판매자: <a href="{{ url_for('marketplace.profile', username=product.seller.username) }}">{{ product.seller.username }}</a></p>
+    {% if current_user.is_authenticated and current_user.id != product.seller_id %}
+      <a class="button" href="{{ url_for('chat.direct_chat', user_id=product.seller_id) }}">판매자와 채팅</a>
+      <a class="button warning" href="{{ url_for('marketplace.report_product', product_id=product.id) }}">상품 신고</a>
+    {% endif %}
+    {% if can_manage %}
+      <hr>
+      {% if report_count is not none %}<p>누적 신고: {{ report_count }}건</p>{% endif %}
+      <a class="button secondary" href="{{ url_for('marketplace.edit_product', product_id=product.id) }}">수정</a>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% from '_form_helpers.html' import field %}
+{% block title %}사용자 상세{% endblock %}
+{% block content %}
+<h1>사용자 상세: {{ user.username }}</h1>
+<div class="two-column">
+<section class="panel"><p><strong>이메일:</strong> {{ user.email }}</p><p><strong>역할:</strong> {{ user.role }}</p><p><strong>상태:</strong> {{ user.status }}</p><p><strong>잔액:</strong> {{ user.balance_won|won }}</p><p><strong>누적 신고:</strong> {{ report_count }}건</p></section>
+<section class="panel"><h2>잔액 조정</h2><form method="post">{{ form.hidden_tag() }}{{ field(form.delta_won) }}{{ field(form.reason) }}{{ form.submit(class_='button') }}</form></section>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile_user.username }} 프로필{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ profile_user.username }}님의 프로필</h1>
+  <p class="prewrap">{{ profile_user.bio or '소개글이 없습니다.' }}</p>
+  {% if current_user.is_authenticated and current_user.id != profile_user.id %}
+    <a class="button" href="{{ url_for('chat.direct_chat', user_id=profile_user.id) }}">1:1 채팅</a>
+    <a class="button warning" href="{{ url_for('marketplace.report_user', user_id=profile_user.id) }}">사용자 신고</a>
+  {% endif %}
+</section>
+<h2>판매 중인 상품</h2>
+<div class="product-grid">
+  {% for product in products %}
+    <article class="card"><a href="{{ url_for('marketplace.product_detail', product_id=product.id) }}"><h3>{{ product.name }}</h3></a><p>{{ product.price_won|won }}</p></article>
+  {% else %}<p>판매 중인 상품이 없습니다.</p>{% endfor %}
+</div>
+{% endblock %}

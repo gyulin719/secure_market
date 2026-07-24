@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}관리자 대시보드{% endblock %}
+{% block content %}
+<h1>관리자 대시보드</h1>
+<div class="stat-grid">
+  {% for key, value in counts.items() %}<div class="stat"><strong>{{ value }}</strong><span>{{ key }}</span></div>{% endfor %}
+</div>
+<nav class="admin-nav">
+  <a href="{{ url_for('admin.users') }}">사용자 관리</a>
+  <a href="{{ url_for('admin.products') }}">상품 관리</a>
+  <a href="{{ url_for('admin.reports') }}">신고 관리</a>
+  <a href="{{ url_for('admin.transfers') }}">송금 조회</a>
+  <a href="{{ url_for('admin.messages') }}">메시지 관리</a>
+</nav>
+<section class="panel"><h2>최근 관리자 감사 로그</h2><ul>{% for audit in recent_audits %}<li>{{ audit.created_at.strftime('%Y-%m-%d %H:%M') }} · {{ audit.admin.username }} · {{ audit.action }} · {{ audit.target_type }}#{{ audit.target_id }}</li>{% else %}<li>기록 없음</li>{% endfor %}</ul></section>
+{% endblock %}

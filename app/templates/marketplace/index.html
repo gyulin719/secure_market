@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}상품 목록{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>안전한 중고거래</h1>
+  <form class="search-form" method="get">
+    <input class="form-control" type="search" name="q" maxlength="100" value="{{ q }}" placeholder="상품명 또는 설명 검색">
+    <select class="form-control" name="sort">
+      <option value="latest" {% if sort == 'latest' %}selected{% endif %}>최신 등록순</option>
+      <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>낮은 가격순</option>
+      <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>높은 가격순</option>
+    </select>
+    <button class="button" type="submit">검색</button>
+  </form>
+</section>
+<div class="product-grid">
+  {% for product in products %}
+    <article class="card">
+      <a href="{{ url_for('marketplace.product_detail', product_id=product.id) }}">
+        {% if product.image_filename %}
+          <img src="{{ url_for('marketplace.uploaded_image', filename=product.image_filename) }}" alt="{{ product.name }}">
+        {% else %}
+          <div class="image-placeholder">이미지 없음</div>
+        {% endif %}
+        <h2>{{ product.name }}</h2>
+      </a>
+      <p class="price">{{ product.price_won|won }}</p>
+      <p class="muted">판매자 {{ product.seller.username }}</p>
+    </article>
+  {% else %}
+    <p>조건에 맞는 상품이 없습니다.</p>
+  {% endfor %}
+</div>
+{% if pagination.pages > 1 %}
+<nav class="pagination">
+  {% if pagination.has_prev %}<a href="{{ url_for('marketplace.index', page=pagination.prev_num, q=q, sort=sort) }}">이전</a>{% endif %}
+  <span>{{ pagination.page }} / {{ pagination.pages }}</span>
+  {% if pagination.has_next %}<a href="{{ url_for('marketplace.index', page=pagination.next_num, q=q, sort=sort) }}">다음</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

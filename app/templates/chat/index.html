@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}채팅{% endblock %}
+{% block content %}
+<h1>채팅</h1>
+<p><a class="button" href="{{ url_for('chat.global_chat') }}">전체 채팅방</a></p>
+<section class="panel">
+  <h2>1:1 채팅할 사용자</h2>
+  <ul class="user-list">
+    {% for user in users %}<li><a href="{{ url_for('chat.direct_chat', user_id=user.id) }}">{{ user.username }}</a></li>{% else %}<li>대화 가능한 사용자가 없습니다.</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

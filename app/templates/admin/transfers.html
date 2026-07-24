@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}송금 조회{% endblock %}
+{% block content %}
+<h1>전체 송금 내역</h1>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>보낸 사람</th><th>받는 사람</th><th>금액</th><th>메모</th><th>시각</th></tr></thead><tbody>{% for transfer in transfers %}<tr><td>{{ transfer.id }}</td><td>{{ transfer.sender.username }}</td><td>{{ transfer.recipient.username }}</td><td>{{ transfer.amount_won|won }}</td><td>{{ transfer.memo }}</td><td>{{ transfer.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>{% else %}<tr><td colspan="6">내역 없음</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

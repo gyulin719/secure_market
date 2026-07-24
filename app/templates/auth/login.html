@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from '_form_helpers.html' import field %}
+{% block title %}로그인{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>로그인</h1>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    {{ field(form.username) }}
+    {{ field(form.password) }}
+    {{ form.submit(class_='button') }}
+  </form>
+</section>
+{% endblock %}
